@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kenneth L. Tiozon | Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- ===== COVER PAGE ===== -->
+<section class="cover" id="cover" aria-label="Welcome">
+  <div class="shapes" aria-hidden="true">
+    <i class="shape s1" style="--d:40"></i>
+    <i class="shape s2" style="--d:-25"></i>
+    <i class="shape s3" style="--d:60"></i>
+    <i class="shape s4" style="--d:-45"></i>
+    <i class="shape s5" style="--d:20"></i>
+  </div>
+  <div class="cover-inner">
+    <img class="cover-photo" src="kinet.jpg" alt="">
+    <p class="cover-hi">Hi, I'm</p>
+    <h1>Kenneth L. Tiozon</h1>
+    <p class="cover-sub">Welcome to my portfolio website</p>
+    <button class="enter" id="enterBtn" type="button"><span>Enter portfolio</span><b aria-hidden="true">→</b></button>
+  </div>
+</section>
+
+<main class="page">
+
+  <!-- ===== HEADER: photo, name, role, tabs ===== -->
+  <header class="top">
+    <div class="identity">
+      <img class="photo" src="kinet.jpg" alt="Portrait of Kenneth Tiozon">
+      <div>
+        <div class="name">Kenneth L. Tiozon</div>
+        <p class="role" aria-live="off"><span id="typed"></span><span class="caret" aria-hidden="true"></span></p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <nav class="tabs" aria-label="Main" role="tablist">
+        <span class="tab-highlight" aria-hidden="true"></span>
+        <button class="tab" role="tab" type="button" data-tab="about"    aria-selected="true">About</button>
+        <button class="tab" role="tab" type="button" data-tab="projects" aria-selected="false">Projects</button>
+        <button class="tab" role="tab" type="button" data-tab="contact"  aria-selected="false">Contact</button>
+      </nav>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to light theme">☀</button>
+    </div>
+  </header>
+
+  <!-- ===== MAIN PANEL (changes with the tab) ===== -->
+  <section class="block banner">
+
+    <div class="panel" id="about" role="tabpanel">
+      <h2>About me</h2>
+      <!-- TODO: replace with your own introduction -->
+      <p>I'm a student developer who enjoys turning ideas into clean, working websites. I like solving small problems with code and learning something new on every project.</p>
+      <ul class="stats">
+        <li><b data-count="5">0</b> projects built</li>
+        <li><b data-count="2">0</b> years coding</li>
+      </ul>
+    </div>
+
+    <div class="panel" id="projects" role="tabpanel" hidden>
+      <h2>Projects</h2>
+      <div class="chips" role="group" aria-label="Filter projects">
+        <button class="chip active" type="button" data-filter="all">All</button>
+        <button class="chip" type="button" data-filter="p1">Project 1</button>
+        <button class="chip" type="button" data-filter="p2">Project 2</button>
+      </div>
+      <!-- TODO: replace with your real projects and add links -->
+      <ul class="projects">
+        <li data-cat="p1"><a href="#" target="_blank" rel="noopener">Project 1: Portfolio Website</a><span>HTML, CSS, JS</span></li>
+        <li data-cat="p2"><a href="#" target="_blank" rel="noopener">Project 2: Poster Layout</a><span>UI design</span></li>
+      </ul>
+    </div>
+
+    <div class="panel" id="contact" role="tabpanel" hidden>
+      <h2>Contact</h2>
+      <!-- TODO: replace the sample details with your own -->
+      <ul class="contacts">
+        <li><span>Phone</span><a href="tel:+639123456789">+63 912 345 6789</a><button class="copy" type="button" data-copy="+63 912 345 6789">Copy</button></li>
+        <li><span>Email</span><a href="mailto:kenneth@example.com">kenneth@example.com</a><button class="copy" type="button" data-copy="kenneth@example.com">Copy</button></li>
+        <li><span>Address</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Cuenca+Batangas+Philippines" target="_blank" rel="noopener">Cuenca, Batangas, Philippines</a><button class="copy" type="button" data-copy="Cuenca, Batangas, Philippines">Copy</button></li>
+        <li><span>Facebook</span><a href="https://www.facebook.com/" target="_blank" rel="noopener">facebook.com/yourname</a><button class="copy" type="button" data-copy="https://www.facebook.com/">Copy</button></li>
+        <li><span>GitHub</span><a href="https://github.com/" target="_blank" rel="noopener">github.com/yourname</a><button class="copy" type="button" data-copy="https://github.com/">Copy</button></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== CARDS: hover (or tap) to lift the curtain ===== -->
+  <section class="cards" aria-label="More about me">
+    <div class="block card reveal" tabindex="0" role="button" aria-expanded="false">
+      <div class="info"><h3>Education</h3><p>Add your school, course and year level here.</p></div>
+      <div class="curtain"><span>Education</span></div>
+    </div>
+    <div class="block card reveal" tabindex="0" role="button" aria-expanded="false">
+      <div class="info"><h3>Interests</h3><p>Add your hobbies and the things you love doing, like gaming, music or sports.</p></div>
+      <div class="curtain"><span>Interests</span></div>
+    </div>
+    <div class="block card reveal" tabindex="0" role="button" aria-expanded="false">
+      <div class="info"><h3>Best project</h3><p>Describe your best project: what it does and what you learned building it.</p></div>
+      <div class="curtain"><span>Best project</span></div>
+    </div>
+    <div class="block card reveal" tabindex="0" role="button" aria-expanded="false">
+      <div class="info"><h3>Goals</h3><p>Write what you want to become and what you want to learn next.</p></div>
+      <div class="curtain"><span>Goals</span></div>
+    </div>
+  </section>
+
+  <footer>© <span id="year"></span> Kenneth L. Tiozon</footer>
+</main>
+
+<button class="to-top" id="toTop" type="button" aria-label="Back to top" hidden>↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
