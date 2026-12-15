@@ -1,11 +1,9 @@
-// ===== Settings: change these to your own details =====
-const ROLES = ['Student developer', 'Web designer', 'Lifelong learner'];
+const ROLES = ['BSCS Student', 'Python Programmer', 'Web Developer', 'Game Developer', 'Lifelong Learner'];
 
 const $  = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// ===== Toast message =====
 let toastTimer;
 function toast(msg) {
   const t = $('#toast');
@@ -15,7 +13,6 @@ function toast(msg) {
   toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
 }
 
-// ===== Tabs =====
 const tabs = $$('.tab');
 const panels = $$('.panel');
 const ids = tabs.map(t => t.dataset.tab);
@@ -34,7 +31,7 @@ function select(id, focus) {
   if (id === 'about')  runCounters();
 }
 tabs.forEach(t => t.addEventListener('click', () => select(t.dataset.tab)));
-// Arrow keys move between tabs
+
 $('.tabs').addEventListener('keydown', e => {
   const i = ids.indexOf(document.activeElement.dataset.tab);
   if (i < 0 || !['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
@@ -42,38 +39,23 @@ $('.tabs').addEventListener('keydown', e => {
   select(ids[next], true);
 });
 
-// ===== Animated counters (About) =====
+let counterTimers = [];
 function runCounters() {
+  counterTimers.forEach(clearInterval);
+  counterTimers = [];
   $$('[data-count]').forEach(el => {
     const end = +el.dataset.count;
     if (reduceMotion) { el.textContent = end; return; }
     let n = 0;
-    const step = setInterval(() => {
+    el.textContent = 0;
+    const id = setInterval(() => {
       el.textContent = ++n;
-      if (n >= end) clearInterval(step);
+      if (n >= end) clearInterval(id);
     }, 220);
+    counterTimers.push(id);
   });
 }
 
-// ===== Project filter =====
-$$('.chip').forEach(chip => chip.addEventListener('click', () => {
-  $$('.chip').forEach(c => c.classList.toggle('active', c === chip));
-  $$('.projects li').forEach(li => {
-    li.hidden = chip.dataset.filter !== 'all' && li.dataset.cat !== chip.dataset.filter;
-  });
-}));
-
-// ===== Copy buttons (Contact tab) =====
-$$('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText(btn.dataset.copy);
-    toast('Copied: ' + btn.dataset.copy);
-  } catch {
-    toast('Copy failed. Select the text instead.');
-  }
-}));
-
-// ===== Cards: tap or press Enter/Space to open =====
 $$('.card').forEach(card => {
   const toggle = () => {
     card.classList.toggle('open');
@@ -85,7 +67,6 @@ $$('.card').forEach(card => {
   });
 });
 
-// ===== Theme toggle (remembered between visits) =====
 const themeBtn = $('#themeBtn');
 function setTheme(theme) {
   document.documentElement.dataset.theme = theme;
@@ -99,7 +80,6 @@ setTheme(saved || 'dark');
 themeBtn.addEventListener('click', () =>
   setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
 
-// ===== Typing effect for the role line =====
 (function typeRoles() {
   const el = $('#typed');
   if (reduceMotion) { el.textContent = ROLES[0]; return; }
@@ -114,7 +94,6 @@ themeBtn.addEventListener('click', () =>
   })();
 })();
 
-// ===== Reveal cards on scroll, back-to-top button =====
 const io = new IntersectionObserver(entries => entries.forEach(en => {
   if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
 }), { threshold: 0.2 });
@@ -124,30 +103,43 @@ const toTop = $('#toTop');
 addEventListener('scroll', () => { toTop.hidden = scrollY < 400; }, { passive: true });
 toTop.addEventListener('click', () => scrollTo({ top: 0 }));
 
-// ===== Cover page =====
 const cover = $('#cover');
 const pageEl = $('.page');
 function openSite() {
   cover.classList.add('hide');
   document.body.classList.remove('locked');
   pageEl.inert = false;
-  setTimeout(() => { cover.hidden = true; $('.tab[aria-selected="true"]').focus({ preventScroll: true }); }, reduceMotion ? 0 : 900);
+  setTimeout(() => {
+    if (!cover.classList.contains('hide')) return;
+    cover.hidden = true;
+    $('.tab[aria-selected="true"]').focus({ preventScroll: true });
+  }, reduceMotion ? 0 : 900);
 }
-if (location.hash) {            // came from a direct link: skip the cover
+function showCover() {
+  cover.hidden = false;
+  void cover.offsetWidth;
+  cover.classList.remove('hide');
+  document.body.classList.add('locked');
+  pageEl.inert = true;
+  scrollTo({ top: 0, behavior: 'instant' });
+  history.replaceState(null, '', location.pathname);
+  $('#enterBtn').focus({ preventScroll: true });
+}
+$('#enterBtn').addEventListener('click', openSite);
+$('#coverBtn').addEventListener('click', showCover);
+
+cover.addEventListener('pointermove', e => {
+  cover.style.setProperty('--mx', (e.clientX / innerWidth - .5) * 2);
+  cover.style.setProperty('--my', (e.clientY / innerHeight - .5) * 2);
+});
+if (location.hash) {
   cover.hidden = true;
 } else {
   document.body.classList.add('locked');
   pageEl.inert = true;
   $('#enterBtn').focus();
-  $('#enterBtn').addEventListener('click', openSite);
-  // shapes drift toward the mouse
-  cover.addEventListener('pointermove', e => {
-    cover.style.setProperty('--mx', (e.clientX / innerWidth - .5) * 2);
-    cover.style.setProperty('--my', (e.clientY / innerHeight - .5) * 2);
-  });
 }
 
-// ===== Start =====
 $('#year').textContent = new Date().getFullYear();
 select(location.hash.slice(1) || 'about');
-if (!cover.hidden) history.replaceState(null, '', location.pathname); // keep the cover on refresh
+if (!cover.hidden) history.replaceState(null, '', location.pathname);
