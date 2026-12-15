@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kenneth L. Tiozon | Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section class="cover" id="cover" aria-label="Welcome">
+  <div class="shapes" aria-hidden="true">
+    <i class="shape s1" style="--d:40"></i>
+    <i class="shape s2" style="--d:-25"></i>
+    <i class="shape s3" style="--d:60"></i>
+    <i class="shape s4" style="--d:-45"></i>
+    <i class="shape s5" style="--d:20"></i>
+  </div>
+  <div class="cover-inner">
+    <img class="cover-photo" src="kinet.jpg" alt="">
+    <p class="cover-hi">Hi, I'm</p>
+    <h1>Kenneth L. Tiozon</h1>
+    <p class="cover-sub">Welcome to my portfolio website</p>
+    <button class="enter" id="enterBtn" type="button"><span>Enter portfolio</span><b aria-hidden="true">→</b></button>
+  </div>
+</section>
+
+<main class="page">
+
+  <header class="top">
+    <div class="identity">
+      <img class="photo" src="kinet.jpg" alt="Portrait of Kenneth Tiozon">
+      <div>
+        <div class="name">Kenneth L. Tiozon</div>
+        <p class="role" aria-live="off"><span id="typed"></span><span class="caret" aria-hidden="true"></span></p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <nav class="tabs" aria-label="Main" role="tablist">
+        <span class="tab-highlight" aria-hidden="true"></span>
+        <button class="tab" role="tab" type="button" data-tab="about"    aria-selected="true">About</button>
+        <button class="tab" role="tab" type="button" data-tab="projects" aria-selected="false">Projects</button>
+        <button class="tab" role="tab" type="button" data-tab="contact"  aria-selected="false">Contact</button>
+      </nav>
+      <button class="theme-btn" id="coverBtn" type="button" aria-label="Back to cover page" title="Back to cover page">⌂</button>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to light theme">☀</button>
+    </div>
+  </header>
+
+  <section class="block banner">
+
+    <div class="panel" id="about" role="tabpanel">
+      <h2>About me</h2>
+      <p>I’m a BSCS 2nd-year student with two years of coding experience who enjoys building and working on websites, solving practical problems with code, and learning something new with every project. Across my three built projects so far, I’ve focused on turning ideas into functional, user-friendly pages while steadily sharpening my fundamentals and development workflow.</p>
+      <ul class="stats">
+        <li><b data-count="3">0</b> projects built</li>
+        <li><b data-count="2">0</b> years coding</li>
+      </ul>
+    </div>
+
+    <div class="panel" id="projects" role="tabpanel" hidden>
+      <h2>Projects</h2>
+      <ul class="projects">
+        <li data-cat="p1"><b>Project 1: MY BALLS ADVENTURE Game 1 </b><span>Python</span></li>
+        <li data-cat="p2"><b>Project 2: RETRO SPACE INVADERS Game 2 </b><span>Python</span></li>
+        <li data-cat="p3"><b>Project 3: Personal Website </b><span> HTML, js, CSS </span></li>
+      </ul>
+    </div>
+
+    <div class="panel" id="contact" role="tabpanel" hidden>
+      <h2>Contact</h2>
+      <ul class="contacts">
+        <li><span>Phone</span><b>+63 975 018 0302</b></li>
+        <li><span>Email</span><b>kennethtiozon16@gmail.com</b></li>
+        <li><span>Address</span><b>Silang, Cavite, Philippines</b></li>
+        <li><span>Facebook</span><b><a href="https://web.facebook.com/kenneth.tiozon.2024" target="_blank" rel="noopener">Kenneth Tiozon</a></b></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cards" aria-label="More about me">
+    <div class="block card reveal" tabindex="0" role="button" aria-expanded="false">
+      <div class="info"><h3>Education</h3><ul>
+          <li><b>Elementary:</b> Bulihan Sites and Services Project Elementary School (BSSPES)</li>
+          <li><b>Junior &amp; Senior High School:</b> Bulihan Integrated National High School (BINHS)</li>
+          <li><b>College:</b> Asian Institute of Science and Technology (AISAT)</li>
+          <li><b>Course:</b> Bachelor of Science in Computer Science (BSCS), 2nd year</li>
+        </ul>
+        <p>I'm currently studying at AISAT, where I'm learning programming and software development. What I learn in class goes straight into my own projects in Python, HTML, CSS and JavaScript, including the games and this personal website.</p></div>
+      <div class="curtain"><span>Education</span></div>
+    </div>
+    <div class="block card reveal" tabindex="0" role="button" aria-expanded="false">
+      <div class="info"><h3>Interests</h3><ul>
+          <li><b>Playing online games and badminton</b><span>Games are how I relax and have fun with friends, and badminton keeps me active and sharpens my reflexes.</span></li>
+          <li><b>Watching movies and anime</b><span>I enjoy good stories, characters and art, and they often give me ideas for my own game projects.</span></li>
+          <li><b>Listening to music</b><span>Music helps me focus while I code and unwind after a long day of studying.</span></li>
+        </ul></div>
+      <div class="curtain"><span>Interests</span></div>
+    </div>
+    <div class="block card reveal" tabindex="0" role="button" aria-expanded="false">
+      <div class="info"><h3>Best project</h3><p>Retro Space Invaders is an arcade shooter we built the game with my group mates in Python with Pygame. Pick one of three ships, then play Story Mode, with a boss every fifth wave, or Endless Mode. Aliens shoot aimed bullets and bosses fire lasers. Each alien has random health, and the tougher ones are the ones that shoot back. The game tracks your score, wave and lives, and a Game Over screen lets you retry or return to the menu. I learned game loops, classes, collision detection and game states.</p></div>
+      <div class="curtain"><span>Best project</span></div>
+    </div>
+    <div class="block card reveal" tabindex="0" role="button" aria-expanded="false">
+      <div class="info"><h3>Goals</h3><p>I want to grow into an adaptable full stack developer who can build both reliable backend logic and clean, interactive web applications. Having already learned Python and HTML, I want to level up my front-end skills with CSS and JavaScript to make pages more dynamic, while also exploring languages like C or C++ to understand lower-level programming and performance more deeply. Step by step, I aim to turn new languages and frameworks into practical projects that solve real problems.</p></div>
+      <div class="curtain"><span>Goals</span></div>
+    </div>
+  </section>
+
+  <footer>© <span id="year"></span> Kenneth L. Tiozon</footer>
+</main>
+
+<button class="to-top" id="toTop" type="button" aria-label="Back to top" hidden>↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
